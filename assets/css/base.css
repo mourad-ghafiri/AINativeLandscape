@@ -86,6 +86,7 @@ img { max-width: 100%; }
   display: grid; place-items: center; width: 30px; height: 30px;
   border-radius: var(--r2); color: var(--ink-3);
   border: 1px solid transparent; transition: all .12s var(--ease);
+  text-decoration: none; flex-shrink: 0;   /* also used on the repo <a> */
 }
 .icon-btn:hover { color: var(--ink); background: var(--paper-2); border-color: var(--rule-strong); }
 .icon-btn svg { width: 15px; height: 15px; }
