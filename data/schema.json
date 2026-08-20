@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-native-landscape.org/schema/v0.1/item.json",
+  "title": "AINL Item",
+  "description": "One project, product or specification in an AI Native Landscape dataset. A strict superset of the CNCF landscape2 item format: name, homepage_url, repo_url, license, description and also_in project directly onto landscape2 fields; everything under `ai` maps to extra.annotations.",
+  "type": "object",
+  "required": ["id", "name", "homepage_url", "description", "subcategory", "ai"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable, permanent, kebab-case identifier. Never reused for a different project and never changed on rename — add the old value to `aliases` instead."
+    },
+    "name": { "type": "string", "minLength": 1, "description": "The project's own preferred spelling and capitalisation." },
+    "homepage_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "repo_url": { "type": ["string", "null"], "format": "uri", "pattern": "^https?://" },
+    "description": {
+      "type": "string", "minLength": 1, "maxLength": 220,
+      "description": "What it does and what distinguishes it. Factual; no marketing adjectives."
+    },
+    "org": { "type": ["string", "null"], "description": "Vendor, steward or maintaining organisation." },
+    "license": {
+      "type": ["string", "null"],
+      "description": "SPDX identifier, a well-known non-SPDX licence name, or the literal \"Proprietary\"."
+    },
+    "subcategory": {
+      "type": "string",
+      "pattern": "^L(10|[0-9])\\.[a-z0-9-]+$",
+      "description": "Exactly one primary placement (principle P3). Must resolve against the published taxonomy."
+    },
+    "layer": {
+      "type": "string",
+      "pattern": "^L(10|[0-9])$",
+      "description": "Derived from `subcategory`. Present for convenience; the subcategory is authoritative."
+    },
+    "also_in": {
+      "type": "array", "maxItems": 2, "items": { "type": "string", "pattern": "^L(10|[0-9])\\.[a-z0-9-]+$" },
+      "description": "Secondary placements, rendered as ghost tiles that link back to the primary. Must not repeat `subcategory`."
+    },
+    "aliases": { "type": "array", "items": { "type": "string" }, "description": "Former names and common alternate spellings; indexed for search." },
+    "logo": {
+      "type": ["string", "null"],
+      "description": "Path to an SVG. Null means the renderer generates a monogram from the name — the default, so the dataset carries no third-party trademarks."
+    },
+    "ai": {
+      "type": "object",
+      "description": "The AINL extension block. Facets are orthogonal to placement (principle P4): they filter, they never become categories.",
+      "required": ["openness", "deployment", "maturity", "governance", "modality", "accelerator", "pricing"],
+      "additionalProperties": false,
+      "properties": {
+        "openness": {
+          "enum": ["open-source", "open-weights", "open-weights-restricted", "source-available", "proprietary", "specification"],
+          "description": "Testable openness class, adapted from the LF AI & Data Model Openness Framework. See spec §6.1."
+        },
+        "deployment": {
+          "type": "array", "minItems": 1,
+          "items": { "enum": ["self-hosted", "saas", "hybrid", "on-device", "specification"] }
+        },
+        "maturity": {
+          "enum": ["emerging", "growing", "established", "de-facto-standard", "archived"],
+          "description": "Adoption reality, not quality. `de-facto-standard` requires that competitors implement compatibility with it. See spec §6.2."
+        },
+        "governance": { "enum": ["vendor", "foundation", "community", "consortium"] },
+        "foundation": {
+          "type": ["string", "null"],
+          "description": "Required when governance is `foundation`. e.g. cncf, lf-ai-data, agentic-ai-foundation, apache, pytorch."
+        },
+        "modality": {
+          "type": "array", "minItems": 1,
+          "items": { "enum": ["text", "code", "image", "audio", "video", "embedding", "multimodal", "3d", "robotics", "tabular", "any"] }
+        },
+        "protocols": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "L8 specifications this item implements. This field is what turns a flat list into a graph."
+        },
+        "accelerator": {
+          "type": "array", "minItems": 1,
+          "items": { "enum": ["nvidia", "amd", "tpu", "trainium", "intel", "cpu", "apple-silicon", "npu", "cerebras", "groq", "sambanova", "tenstorrent", "ascend", "other", "any", "n-a"] }
+        },
+        "pricing": { "enum": ["free", "freemium", "usage-based", "paid", "enterprise", "n-a"] },
+        "first_release": { "type": ["string", "null"], "pattern": "^(19|20)[0-9]{2}$" }
+      }
+    }
+  },
+  "$defs": {
+    "dataset": {
+      "type": "object",
+      "required": ["spec", "version", "items"],
+      "properties": {
+        "spec": { "const": "AINL" },
+        "version": { "type": "string" },
+        "updated": { "type": "string", "format": "date" },
+        "count": { "type": "integer" },
+        "items": { "type": "array", "items": { "$ref": "#" } }
+      }
+    }
+  }
+}

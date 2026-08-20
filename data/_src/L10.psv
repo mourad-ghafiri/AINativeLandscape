@@ -1,0 +1,229 @@
+# AINL source — L10 AI-Native Applications
+
+@L10.software-delivery
+coderabbit|CodeRabbit|https://www.coderabbit.ai/||CodeRabbit|Proprietary|proprietary|hybrid|established|vendor||code|mcp|any|freemium|2023||The most widely installed AI code review bot, posting line-level review comments and summaries on every pull request.
+greptile|Greptile|https://www.greptile.com/||Greptile|Proprietary|proprietary|hybrid|growing|vendor||code|mcp|any|paid|2023||Codebase-graph-aware review agent that catches cross-file logical bugs by reasoning over the whole repository rather than the diff.
+graphite|Graphite|https://graphite.dev/||Graphite|Proprietary|proprietary|saas|growing|vendor||code||any|freemium|2020||Stacked-pull-request workflow with Diamond, an AI reviewer tuned for low false-positive rates on large monorepos.
+cubic|Cubic|https://cubic.dev/||Cubic|Proprietary|proprietary|saas|emerging|vendor||code||any|paid|2024||AI-native code review that filters its own findings through a second agent pass to suppress nitpicks before a human sees them.
+qodo|Qodo|https://www.qodo.ai/|https://github.com/qodo-ai/pr-agent|Qodo|AGPL-3.0|open-source|hybrid|growing|vendor||code|mcp|any|freemium|2022||Code integrity platform covering test generation, review and context-aware suggestions, with the open PR-Agent at its core.
+moderne|Moderne|https://www.moderne.io/|https://github.com/openrewrite/rewrite|Moderne|Apache-2.0|open-source|hybrid|growing|vendor||code||any|enterprise|2020||Deterministic mass refactoring across thousands of repositories using OpenRewrite recipes, with AI used to author the recipes.
+traversal|Traversal|https://traversal.com/||Traversal|Proprietary|proprietary|saas|emerging|vendor||text||any|enterprise|2024||Root-cause analysis agents that traverse logs, traces and dependency graphs to isolate the cause of a production incident.
+cleric|Cleric|https://cleric.ai/||Cleric|Proprietary|proprietary|saas|emerging|vendor||text|mcp|any|enterprise|2023||AI SRE that investigates alerts across observability tooling and returns a diagnosis with evidence before a human is paged.
+resolve-ai|Resolve AI|https://resolve.ai/||Resolve AI|Proprietary|proprietary|saas|emerging|vendor||text|mcp|any|enterprise|2024||Production engineering agent that builds a live model of a system's architecture and ownership to triage and remediate incidents.
+parity|Parity|https://www.tryparity.com/||Parity|Proprietary|proprietary|saas|emerging|vendor||text||any|paid|2024||On-call agent for Kubernetes that investigates alerts, runs diagnostics and proposes a remediation runbook automatically.
+
+@L10.enterprise-search
+glean|Glean|https://www.glean.com/||Glean|Proprietary|proprietary|saas|established|vendor||text|mcp|any|enterprise|2019||Enterprise search and agent platform building a permission-aware knowledge graph across a company's SaaS estate.
+onyx|Onyx|https://www.onyx.app/|https://github.com/onyx-dot-app/onyx|Onyx|MIT|open-source|hybrid|growing|vendor||text|mcp|any|freemium|2023||Open-source enterprise search and chat, formerly Danswer, with 40+ connectors and document-level permission inheritance.
+dust|Dust|https://dust.tt/|https://github.com/dust-tt/dust|Dust|MIT|open-source|hybrid|growing|vendor||text|mcp|any|paid|2022||Platform for building and sharing company-specific assistants over connected internal data, with an agent marketplace per workspace.
+hebbia|Hebbia|https://www.hebbia.com/||Hebbia|Proprietary|proprietary|saas|growing|vendor||text|mcp|any|enterprise|2020||Matrix-based document analysis for finance and legal, running a structured query across thousands of documents at once with citations.
+guru|Guru|https://www.getguru.com/||Guru|Proprietary|proprietary|saas|established|vendor||text||any|paid|2013||Knowledge management platform with AI answers surfaced in the tools employees already use, backed by verified source cards.
+notion-ai|Notion AI|https://www.notion.com/product/ai||Notion|Proprietary|proprietary|saas|established|vendor||text|mcp|any|paid|2023||Search, writing and agent capability across a workspace's own pages, databases and connected apps.
+coveo|Coveo|https://www.coveo.com/||Coveo|Proprietary|proprietary|saas|established|vendor||text||any|enterprise|2005||Relevance platform combining enterprise search, commerce and support with generative answering and permission-aware indexing.
+sana|Sana|https://sana.com/||Workday|Proprietary|proprietary|saas|growing|vendor||text,audio|mcp|any|enterprise|2016||Knowledge assistant and agent platform combining enterprise search with meetings and learning content, acquired by Workday.
+
+@L10.support-agents
+sierra|Sierra|https://sierra.ai/||Sierra|Proprietary|proprietary|saas|growing|vendor||text,audio||any|enterprise|2023||Conversational AI platform for customer-facing agents with outcome-based pricing and its own τ-bench evaluation methodology.
+decagon|Decagon|https://decagon.ai/||Decagon|Proprietary|proprietary|saas|growing|vendor||text,audio||any|enterprise|2023||AI support agents with an agent operating procedure model that lets support teams author and audit behaviour without engineering.
+intercom-fin|Intercom Fin|https://fin.ai/||Intercom|Proprietary|proprietary|saas|established|vendor||text,audio|mcp|any|usage-based|2023||Support agent priced per resolution, resolving a majority of frontline tickets across chat, email and voice for many deployments.
+ada|Ada|https://www.ada.cx/||Ada|Proprietary|proprietary|saas|established|vendor||text,audio||any|enterprise|2016||Automated customer service platform with reasoning-based resolution and coaching workflows for tuning agent behaviour.
+parloa|Parloa|https://www.parloa.com/||Parloa|Proprietary|proprietary|saas|growing|vendor||audio,text||any|enterprise|2018||Agent management platform focused on voice-first contact centres, with simulation-based testing before deployment.
+crescendo|Crescendo|https://www.crescendo.ai/||Crescendo|Proprietary|proprietary|saas|growing|vendor||text,audio||any|enterprise|2023||Combines AI agents with a managed human support workforce, guaranteeing resolution quality rather than deflection rate.
+forethought|Forethought|https://forethought.ai/||Forethought|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2017||Support automation with triage, assist and resolve agents layered on existing helpdesk platforms.
+cresta|Cresta|https://cresta.com/||Cresta|Proprietary|proprietary|saas|growing|vendor||audio,text||any|enterprise|2017||Real-time contact centre intelligence that coaches human agents live and automates the calls that do not need a person.
+zendesk-ai|Zendesk AI Agents|https://www.zendesk.com/service/ai/||Zendesk|Proprietary|proprietary|saas|established|vendor||text,audio||any|paid|2023||Native resolution agents inside the incumbent helpdesk, with knowledge grounding and per-resolution pricing.
+
+@L10.gtm-agents
+clay|Clay|https://www.clay.com/||Clay|Proprietary|proprietary|saas|established|vendor||text||any|paid|2017||Go-to-market data platform that enriches accounts from 100+ providers and runs AI research agents per row to build prospect lists.
+11x|11x|https://www.11x.ai/||11x|Proprietary|proprietary|saas|growing|vendor||text,audio||any|enterprise|2022||Digital sales workers that prospect, research and run multi-channel outbound sequences autonomously.
+regie-ai|Regie.ai|https://www.regie.ai/||Regie.ai|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2020||AI sales agents that build sequences, generate content and manage prospecting cadences alongside human reps.
+jasper|Jasper|https://www.jasper.ai/||Jasper|Proprietary|proprietary|saas|established|vendor||text,image||any|paid|2021||Marketing content platform with brand-voice controls and campaign agents for enterprise marketing teams.
+writer|Writer|https://writer.com/||Writer|Proprietary|proprietary|hybrid|established|vendor||text||any|enterprise|2020||Full-stack enterprise generative platform with its own Palmyra models, graph-based RAG and agent builder for regulated content.
+airops|AirOps|https://www.airops.com/||AirOps|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2022||Content workflow platform for programmatic SEO and brand content at scale, with grid-based bulk generation.
+copy-ai|Copy.ai|https://www.copy.ai/||Copy.ai|Proprietary|proprietary|saas|established|vendor||text||any|freemium|2020||GTM AI platform that has moved from copywriting into multi-step workflows across sales and marketing operations.
+unify|Unify|https://www.unifygtm.com/||Unify|Proprietary|proprietary|saas|emerging|vendor||text||any|paid|2023||Warm outbound platform combining intent signals, AI research agents and automated sequencing in one pipeline.
+
+@L10.vertical-agents
+harvey|Harvey|https://www.harvey.ai/||Harvey|Proprietary|proprietary|saas|growing|vendor||text|mcp|any|enterprise|2022||Legal AI platform for drafting, review and diligence, deployed across large law firms and in-house legal departments.
+legora|Legora|https://legora.com/||Legora|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2023||Collaborative legal AI with a tabular review interface and agents that work inside Word alongside the lawyer.
+abridge|Abridge|https://www.abridge.com/||Abridge|Proprietary|proprietary|saas|growing|vendor||audio,text||any|enterprise|2018||Ambient clinical documentation converting patient conversations into structured, billing-ready notes linked to the transcript.
+ambience-healthcare|Ambience Healthcare|https://www.ambiencehealthcare.com/||Ambience|Proprietary|proprietary|saas|growing|vendor||audio,text||any|enterprise|2020||Ambient AI scribe with specialty-specific documentation and real-time coding accuracy checks inside the EHR.
+openevidence|OpenEvidence|https://www.openevidence.com/||OpenEvidence|Proprietary|proprietary|saas|growing|vendor||text||any|free|2021||Medical question answering grounded exclusively in peer-reviewed literature, free to verified clinicians.
+hippocratic-ai|Hippocratic AI|https://www.hippocraticai.com/||Hippocratic AI|Proprietary|proprietary|saas|growing|vendor||audio,text||any|enterprise|2023||Safety-focused healthcare agents for non-diagnostic patient outreach, staffed against a constellation of supervisory models.
+basis|Basis|https://www.basis.ai/||Basis|Proprietary|proprietary|saas|emerging|vendor||text,tabular||any|enterprise|2023||Autonomous agents for accounting firms that perform reconciliation and workpaper preparation inside existing ledgers.
+numeric|Numeric|https://www.numeric.io/||Numeric|Proprietary|proprietary|saas|growing|vendor||text,tabular||any|enterprise|2021||AI-native close management with agents that investigate flux variances and draft reconciliation explanations.
+evenup|EvenUp|https://www.evenuplaw.com/||EvenUp|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2019||Personal injury claims platform generating demand packages from medical records and case files.
+tennr|Tennr|https://www.tennr.com/||Tennr|Proprietary|proprietary|saas|emerging|vendor||text,image||any|enterprise|2021||Document-driven healthcare operations agents that read faxed referrals and orders and drive downstream intake workflows.
+
+@L10.agentic-commerce
+openai-instant-checkout|ChatGPT Instant Checkout|https://openai.com/index/buy-it-in-chatgpt/||OpenAI|Proprietary|proprietary|saas|emerging|vendor||text||any|free|2025||In-chat purchasing built on the Agentic Commerce Protocol, letting merchants accept agent-initiated orders without leaving ChatGPT.
+perplexity-shopping|Perplexity Shopping|https://www.perplexity.ai/shopping||Perplexity|Proprietary|proprietary|saas|emerging|vendor||text,image||any|freemium|2024||Research-led shopping with Buy with Pro checkout, where the assistant compares products and completes the order.
+amazon-rufus|Amazon Rufus|https://www.amazon.com/||Amazon|Proprietary|proprietary|saas|growing|vendor||text,image||any|free|2024||Conversational shopping assistant embedded in Amazon's storefront, grounded in catalogue data, reviews and community answers.
+skyfire|Skyfire|https://skyfire.xyz/||Skyfire|Proprietary|proprietary|saas|emerging|vendor||text|x402|any|usage-based|2024||Payment network giving agents their own identity and wallet so they can pay for APIs and services autonomously.
+nekuda|Nekuda|https://www.nekuda.ai/||Nekuda|Proprietary|proprietary|saas|emerging|vendor||text|ap2|any|usage-based|2025||Payment infrastructure for AI agents providing mandate capture, tokenised credentials and merchant-side agent verification.
+crossmint|Crossmint|https://www.crossmint.com/|https://github.com/Crossmint|Crossmint|Apache-2.0|open-source|saas|growing|vendor||text|x402,mcp|any|usage-based|2021||Wallet and payment infrastructure with agent-native APIs for stablecoin settlement and delegated spending limits.
+
+@L10.creative-media
+suno|Suno|https://suno.com/||Suno|Proprietary|proprietary|saas|established|vendor||audio||any|freemium|2023||Text-to-music generation producing full songs with vocals, the largest consumer AI music product.
+udio|Udio|https://www.udio.com/||Udio|Proprietary|proprietary|saas|growing|vendor||audio||any|freemium|2024||Music generation with fine-grained section editing and extension, aimed at iterative composition rather than one-shot output.
+descript|Descript|https://www.descript.com/||Descript|Proprietary|proprietary|saas|established|vendor||audio,video||any|freemium|2017||Edit video and podcasts by editing the transcript, with AI voice cloning, filler-word removal and eye-contact correction.
+captions-ai|Captions|https://www.captions.ai/||Captions|Proprietary|proprietary|saas|growing|vendor||video,audio||any|freemium|2021||AI video creation for short-form content with generated presenters, dubbing and automatic editing.
+opusclip|OpusClip|https://www.opus.pro/||OpusClip|Proprietary|proprietary|saas|growing|vendor||video||any|freemium|2023||Repurposes long-form video into short clips by scoring virality and reframing subjects automatically.
+adobe-firefly|Adobe Firefly|https://www.adobe.com/products/firefly.html||Adobe|Proprietary|proprietary|saas|established|vendor||image,video,audio|c2pa|any|paid|2023||Commercially safe generative models trained on licensed content, integrated across Creative Cloud with Content Credentials attached.
+luma-ai|Luma AI|https://lumalabs.ai/||Luma AI|Proprietary|proprietary|saas|growing|vendor||video,3d||any|freemium|2021||Dream Machine video generation and neural 3D capture, with an emphasis on camera motion control and consistency.
+higgsfield|Higgsfield|https://higgsfield.ai/||Higgsfield|Proprietary|proprietary|saas|emerging|vendor||video,image||any|freemium|2023||Cinematic video generation with preset camera moves and VFX controls aimed at social and advertising creative.
+canva-ai|Canva AI|https://www.canva.com/ai/||Canva|Proprietary|proprietary|saas|established|vendor||image,video,text||any|freemium|2023||Magic Studio brings generation and editing agents into the design tool most non-designers already use.
+
+@L10.personal-assistants
+chatgpt|ChatGPT|https://chatgpt.com/||OpenAI|Proprietary|proprietary|saas|de-facto-standard|vendor||text,image,audio,video|mcp|any|freemium|2022||The product that made conversational AI mainstream, now spanning search, agents, apps and connectors across every platform.
+claude-app|Claude|https://claude.ai/||Anthropic|Proprietary|proprietary|saas|established|vendor||text,image,code|mcp|any|freemium|2023||Assistant with artifacts, projects, connectors and skills, positioned around long-form reasoning and agentic work.
+gemini-app|Gemini|https://gemini.google.com/||Google|Proprietary|proprietary|saas|established|vendor||text,image,audio,video||tpu|freemium|2023||Google's assistant integrated across Workspace, Android and Search, with Deep Research and multimodal live interaction.
+microsoft-copilot|Microsoft Copilot|https://copilot.microsoft.com/||Microsoft|Proprietary|proprietary|saas|established|vendor||text,image,code|mcp|any|freemium|2023||Assistant embedded across Windows, Microsoft 365 and Edge, grounded in a tenant's own graph of documents and messages.
+perplexity|Perplexity|https://www.perplexity.ai/||Perplexity|Proprietary|proprietary|saas|established|vendor||text,image|mcp|any|freemium|2022||Answer engine that made inline citation the expected default, extended into the Comet agentic browser.
+meta-ai|Meta AI|https://www.meta.ai/||Meta|Proprietary|proprietary|saas|established|vendor||text,image,audio||any|free|2023||Assistant distributed through WhatsApp, Instagram and Messenger, reaching the largest install base of any AI assistant.
+grok-app|Grok|https://grok.com/||xAI|Proprietary|proprietary|saas|growing|vendor||text,image,video||any|freemium|2023||xAI's assistant with real-time platform data access, distributed through X and standalone apps.
+le-chat|Le Chat|https://chat.mistral.ai/||Mistral AI|Proprietary|proprietary|hybrid|growing|vendor||text,image,code|mcp|any|freemium|2024||Mistral's assistant with connectors and agent builders, positioned for European data-residency and on-premises deployment.
+
+@L10.app-builders
+lovable|Lovable|https://lovable.dev/||Lovable|Proprietary|proprietary|saas|growing|vendor||code,text||any|freemium|2023||Prompt-to-app builder generating full-stack React applications with Supabase backends, aimed at non-engineers shipping real products.
+v0|v0|https://v0.app/||Vercel|Proprietary|proprietary|saas|growing|vendor||code,image||any|freemium|2023||Generates React and Tailwind interfaces from prompts or screenshots with one-click deployment to Vercel.
+bolt-new|Bolt|https://bolt.new/|https://github.com/stackblitz/bolt.new|StackBlitz|MIT|open-source|saas|growing|vendor||code||any|freemium|2024||In-browser full-stack development agent running Node in WebContainers, so the agent can install, run and debug without a server.
+replit|Replit Agent|https://replit.com/||Replit|Proprietary|proprietary|saas|established|vendor||code||any|freemium|2016||Cloud IDE whose agent builds, tests and deploys complete applications from a description inside a live workspace.
+base44|Base44|https://base44.com/||Wix|Proprietary|proprietary|saas|emerging|vendor||code||any|freemium|2024||All-in-one prompt-to-app platform with built-in database, auth and hosting, acquired by Wix.
+dify|Dify|https://dify.ai/|https://github.com/langgenius/dify|Dify|Apache-2.0|open-source|hybrid|established|vendor||text,multimodal|mcp|any|freemium|2023||Open LLMOps platform combining a visual workflow canvas, RAG pipeline, agent builder and observability in one self-hostable product.
+flowise|Flowise|https://flowiseai.com/|https://github.com/FlowiseAI/Flowise|FlowiseAI|Apache-2.0|open-source|hybrid|established|vendor||text|mcp|any|freemium|2023||Drag-and-drop builder for LLM chains and agents, one of the most-starred open low-code AI tools.
+n8n|n8n|https://n8n.io/|https://github.com/n8n-io/n8n|n8n|Sustainable-Use|source-available|hybrid|established|vendor||text|mcp|any|freemium|2019||Workflow automation platform whose AI agent nodes made it the default glue between LLMs and hundreds of business systems.
+langflow|Langflow|https://www.langflow.org/|https://github.com/langflow-ai/langflow|IBM|MIT|open-source|hybrid|established|vendor||text|mcp|any|freemium|2023||Visual builder for LangChain-style agent flows that exports to Python or deploys directly as an API.
+gumloop|Gumloop|https://www.gumloop.com/||Gumloop|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2023||No-code automation canvas aimed at business teams building AI workflows over their existing SaaS tools.
+zapier-agents|Zapier Agents|https://zapier.com/agents||Zapier|Proprietary|proprietary|saas|growing|vendor||text|mcp|any|freemium|2025||Agents that act across Zapier's integration graph on a schedule or trigger, with behaviour defined in plain language.
+make|Make|https://www.make.com/||Make|Proprietary|proprietary|saas|established|vendor||text|mcp|any|freemium|2012||Visual automation platform with AI agent modules, competing with Zapier on complex branching scenario design.
+
+@L10.analytics-agents
+hex|Hex|https://hex.tech/||Hex|Proprietary|proprietary|saas|established|vendor||code,tabular|mcp|any|paid|2019||Collaborative data notebook whose Magic agent writes and explains SQL and Python against a governed semantic layer.
+julius-ai|Julius AI|https://julius.ai/||Julius|Proprietary|proprietary|saas|growing|vendor||tabular,code||any|freemium|2023||Conversational data analyst that runs Python on uploaded files and returns charts, models and narrated findings.
+databricks-genie|Databricks AI/BI Genie|https://www.databricks.com/product/business-intelligence||Databricks|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|enterprise|2024||Natural-language analytics over Unity Catalog data, learning from analyst-provided example queries and instructions.
+snowflake-cortex-analyst|Snowflake Cortex Analyst|https://www.snowflake.com/en/product/features/cortex/||Snowflake|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|enterprise|2024||Text-to-SQL service grounded in a declared semantic model, designed to keep generated queries within governed definitions.
+wren-ai|Wren AI|https://getwren.ai/|https://github.com/Canner/WrenAI|Canner|AGPL-3.0|open-source|hybrid|growing|vendor||tabular,text|mcp|any|freemium|2023||Open GenBI agent that puts a semantic modelling layer in front of text-to-SQL so answers stay consistent with business definitions.
+vanna-ai|Vanna|https://vanna.ai/|https://github.com/vanna-ai/vanna|Vanna AI|MIT|open-source|hybrid|growing|vendor||tabular,text||any|freemium|2023||RAG-based text-to-SQL framework that trains on your schema, documentation and prior queries to improve accuracy over time.
+thoughtspot-spotter|ThoughtSpot Spotter|https://www.thoughtspot.com/product/spotter||ThoughtSpot|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|enterprise|2024||Conversational analytics agent on a governed semantic model, with autonomous change analysis and follow-up question suggestions.
+
+# ── expansion ────────────────────────────────────────────────────────────────
+@L10.personal-assistants
+inflection-pi|Pi|https://pi.ai/||Inflection AI|Proprietary|proprietary|saas|established|vendor||text,audio||any|free|2023||The empathetic personal AI that defined conversational warmth as a product axis, built on Inflection's own models.
+deepseek-app|DeepSeek|https://chat.deepseek.com/||DeepSeek|Proprietary|proprietary|saas|established|vendor||text,code||any|free|2023||Free consumer assistant on DeepSeek's own reasoning models; its January 2025 release reset global price expectations.
+doubao|Doubao|https://www.doubao.com/||ByteDance|Proprietary|proprietary|saas|established|vendor||text,image,audio||any|free|2023||China's most-used AI assistant with hundreds of millions of monthly users, built on ByteDance's Seed models.
+kimi-app|Kimi|https://kimi.moonshot.cn/||Moonshot AI|Proprietary|proprietary|saas|established|vendor||text,code||any|freemium|2023||Long-context assistant known for reading very large documents whole, with a strong agentic research mode.
+tongyi-qianwen|Qwen Chat|https://chat.qwen.ai/||Alibaba|Proprietary|proprietary|saas|established|vendor||text,image,video,audio||any|free|2023||Alibaba's consumer assistant over the Qwen family, spanning chat, image, video and agent modes.
+poe|Poe|https://poe.com/||Quora|Proprietary|proprietary|saas|established|vendor||text,image||any|freemium|2022||Aggregator app giving one subscription across many frontier models plus a large library of user-made bots.
+character-ai|Character.AI|https://character.ai/||Character.AI|Proprietary|proprietary|saas|established|vendor||text,audio||any|freemium|2022||Roleplay and companionship platform with enormous engagement time, the reference point for the character category.
+notebooklm|NotebookLM|https://notebooklm.google/||Google|Proprietary|proprietary|saas|growing|vendor||text,audio,video||tpu|freemium|2023||Grounds every answer strictly in the sources you upload, and turns them into audio and video overviews.
+you-com|You.com|https://you.com/||You.com|Proprietary|proprietary|saas|established|vendor||text,image||any|freemium|2020||Search-and-agent product that pivoted from consumer answer engine to enterprise research APIs.
+replika|Replika|https://replika.com/||Luka|Proprietary|proprietary|saas|established|vendor||text,audio||any|freemium|2017||The original AI companion app, and the longest-running natural experiment in long-term human-AI relationships.
+copilot-mobile|Microsoft Copilot Mobile|https://www.microsoft.com/en-us/microsoft-copilot||Microsoft|Proprietary|proprietary|saas|growing|vendor||text,image,audio||any|freemium|2023||Consumer Copilot with voice, vision and memory, distributed through Windows and mobile app stores.
+
+@L10.creative-media
+heygen|HeyGen|https://www.heygen.com/||HeyGen|Proprietary|proprietary|saas|established|vendor||video,audio||any|freemium|2020||AI avatar video generation with translation and lip-sync, widely used for training and localised marketing.
+synthesia|Synthesia|https://www.synthesia.io/||Synthesia|Proprietary|proprietary|saas|established|vendor||video,audio||any|paid|2017||Enterprise avatar video platform with consented stock presenters and strict brand governance.
+hedra|Hedra|https://www.hedra.com/||Hedra|Proprietary|proprietary|saas|growing|vendor||video,image,audio||any|freemium|2023||Character-focused video generation with expressive talking-head performance from a single image and audio track.
+veed|VEED|https://www.veed.io/||VEED|Proprietary|proprietary|saas|established|vendor||video,audio||any|freemium|2018||Browser video editor with AI avatars, subtitles and clipping aimed at social teams.
+pictory|Pictory|https://pictory.ai/||Pictory|Proprietary|proprietary|saas|growing|vendor||video||any|paid|2019||Turns long-form content — blogs, webinars, scripts — into short branded videos automatically.
+invideo|InVideo|https://invideo.io/||InVideo|Proprietary|proprietary|saas|established|vendor||video,audio||any|freemium|2017||Prompt-to-video platform that assembles stock, voiceover and edits from a single text brief.
+gamma|Gamma|https://gamma.app/||Gamma|Proprietary|proprietary|saas|growing|vendor||text,image||any|freemium|2020||Generates presentations, documents and websites from a prompt, one of the fastest-growing AI productivity products.
+napkin-ai|Napkin AI|https://www.napkin.ai/||Napkin|Proprietary|proprietary|saas|growing|vendor||image,text||any|freemium|2023||Turns written text into editable diagrams and visuals, aimed at people who cannot draw.
+photoroom|Photoroom|https://www.photoroom.com/||Photoroom|Proprietary|proprietary|saas|established|vendor||image||any|freemium|2019||Product photography editing with background generation and batch processing for e-commerce catalogues.
+argil|Argil|https://www.argil.ai/||Argil|Proprietary|proprietary|saas|emerging|vendor||video||any|paid|2023||Clones a creator into a reusable avatar for repeatable short-form video output.
+creatify|Creatify|https://creatify.ai/||Creatify|Proprietary|proprietary|saas|growing|vendor||video||any|freemium|2022||Generates product video ads from a URL, with avatar presenters and automatic variant testing.
+elevenlabs-studio|ElevenLabs Studio|https://elevenlabs.io/studio||ElevenLabs|Proprietary|proprietary|saas|growing|vendor||audio||any|freemium|2023||Long-form narration workspace for audiobooks and dubbing, with per-paragraph voice and emotion control.
+freepik-ai|Freepik AI|https://www.freepik.com/ai||Freepik|Proprietary|proprietary|saas|growing|vendor||image,video||any|freemium|2023||Aggregates many third-party image and video models into one creative suite alongside a huge stock library.
+
+@L10.app-builders
+retool-ai|Retool AI|https://retool.com/products/ai||Retool|Proprietary|proprietary|hybrid|established|vendor||text||any|paid|2017||Internal-tool builder with AI actions and agents wired directly to a company's own databases and APIs.
+glide|Glide|https://www.glideapps.com/||Glide|Proprietary|proprietary|saas|established|vendor||text||any|paid|2018||Builds business apps and AI agents from spreadsheets and databases with no code.
+bubble|Bubble|https://bubble.io/||Bubble|Proprietary|proprietary|saas|established|vendor||text||any|freemium|2012||The incumbent visual full-stack app builder, now with native AI generation and LLM connectors.
+buildship|BuildShip|https://buildship.com/||BuildShip|Proprietary|proprietary|saas|growing|vendor||text|mcp|any|freemium|2023||Low-code backend and workflow builder where every node is editable JavaScript when you outgrow the canvas.
+emergent|Emergent|https://emergent.sh/||Emergent|Proprietary|proprietary|saas|emerging|vendor||code||any|freemium|2024||Agentic vibe-coding platform that plans, builds and deploys full-stack applications from a conversation.
+rork|Rork|https://rork.app/||Rork|Proprietary|proprietary|saas|emerging|vendor||code||any|paid|2024||Prompt-to-native-mobile-app builder producing React Native projects you can ship to the app stores.
+firebase-studio|Firebase Studio|https://firebase.studio/||Google|Proprietary|proprietary|saas|growing|vendor||code|mcp|any|freemium|2025||Cloud agentic development environment with Gemini, prototyping agents and direct Firebase deployment.
+google-ai-studio|Google AI Studio|https://aistudio.google.com/||Google|Proprietary|proprietary|saas|established|vendor||text,multimodal||tpu|freemium|2023||The fastest way to prototype against Gemini, with prompt tuning, function calling and one-click app generation.
+stackai|StackAI|https://www.stack-ai.com/||StackAI|Proprietary|proprietary|hybrid|growing|vendor||text|mcp|any|paid|2022||Enterprise no-code agent builder with SSO, on-premises deployment and audit trails.
+relevance-ai|Relevance AI|https://relevanceai.com/||Relevance AI|Proprietary|proprietary|saas|growing|vendor||text|mcp|any|freemium|2020||Builds and manages an AI workforce of role-based agents that share tools and escalate to humans.
+voiceflow|Voiceflow|https://www.voiceflow.com/||Voiceflow|Proprietary|proprietary|saas|established|vendor||text,audio||any|freemium|2018||Collaborative design and deployment platform for conversational agents across chat and voice channels.
+botpress|Botpress|https://botpress.com/|https://github.com/botpress/botpress|Botpress|MIT|open-source|hybrid|established|vendor||text|mcp|any|freemium|2016||Open developer platform for building and hosting chat agents, with a visual studio over a code-first core.
+sim-studio|Sim|https://sim.ai/|https://github.com/simstudioai/sim|Sim|Apache-2.0|open-source|hybrid|emerging|vendor||text|mcp|any|freemium|2024||Open figma-like canvas for building agent workflows, self-hostable with local models.
+rivet|Rivet|https://rivet.ironcladapp.com/|https://github.com/Ironclad/rivet|Ironclad|MIT|open-source|self-hosted|growing|vendor||text||any|free|2023||Visual graph IDE for designing and debugging complex prompt chains, with remote debugging into a running app.
+
+@L10.enterprise-search
+moveworks|Moveworks|https://www.moveworks.com/||ServiceNow|Proprietary|proprietary|saas|established|vendor||text||any|enterprise|2016||Employee support copilot resolving IT and HR requests across enterprise systems, acquired by ServiceNow.
+amazon-q-business|Amazon Q Business|https://aws.amazon.com/q/business/||Amazon|Proprietary|proprietary|saas|growing|vendor||text|mcp|any|paid|2023||Enterprise assistant over connected company data with IAM-aligned permissions and application plugins.
+gemini-enterprise|Gemini Enterprise|https://cloud.google.com/gemini-enterprise||Google|Proprietary|proprietary|saas|growing|vendor||text,multimodal|mcp,a2a|tpu|enterprise|2025||Google's enterprise front door for search, agents and workflow automation over a company's own corpus.
+lucidworks|Lucidworks|https://lucidworks.com/||Lucidworks|Proprietary|proprietary|hybrid|established|vendor||text||any|enterprise|2007||Solr-based enterprise and commerce search platform with a conversational answering layer.
+unleash|Unleash|https://www.unleash.so/||Unleash|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2020||Permission-aware knowledge search across SaaS tools with answers surfaced in Slack and the browser.
+qatalog|Qatalog|https://qatalog.com/||Qatalog|Proprietary|proprietary|saas|emerging|vendor||text||any|paid|2019||Live enterprise search that queries source systems at request time rather than maintaining a stale index.
+atlassian-rovo|Atlassian Rovo|https://www.atlassian.com/software/rovo||Atlassian|Proprietary|proprietary|saas|growing|vendor||text|mcp|any|paid|2024||Search, chat and agents over the Atlassian graph plus connected third-party tools.
+slack-ai|Slack AI|https://slack.com/features/ai||Salesforce|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2024||Conversation search, thread summaries and channel recaps over an organisation's own Slack history.
+
+@L10.support-agents
+salesforce-agentforce|Agentforce|https://www.salesforce.com/agentforce/||Salesforce|Proprietary|proprietary|saas|growing|vendor||text,audio|mcp|any|enterprise|2024||Salesforce's agent platform grounded in CRM data, with a per-conversation pricing model.
+freshworks-freddy|Freddy AI|https://www.freshworks.com/freshworks-ai/||Freshworks|Proprietary|proprietary|saas|established|vendor||text||any|paid|2018||Support and ITSM agents embedded in Freshdesk and Freshservice for mid-market teams.
+hubspot-breeze|Breeze|https://www.hubspot.com/products/artificial-intelligence||HubSpot|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2024||HubSpot's agents for customer service, prospecting and content, grounded in its CRM data layer.
+gorgias-ai|Gorgias AI Agent|https://www.gorgias.com/||Gorgias|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2015||E-commerce support automation with deep Shopify integration for order and returns workflows.
+kore-ai|Kore.ai|https://www.kore.ai/||Kore.ai|Proprietary|proprietary|hybrid|established|vendor||text,audio||any|enterprise|2014||Enterprise conversational AI platform with an agent orchestration layer, common in banking and telecom.
+yellow-ai|Yellow.ai|https://yellow.ai/||Yellow.ai|Proprietary|proprietary|saas|established|vendor||text,audio||any|enterprise|2016||Multilingual customer service automation with strong coverage across Asian and Middle Eastern markets.
+netomi|Netomi|https://www.netomi.com/||Netomi|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2016||Sanctioned AI for customer experience with guardrails that keep responses inside approved knowledge.
+chatbase|Chatbase|https://www.chatbase.co/||Chatbase|Proprietary|proprietary|saas|growing|vendor||text||any|freemium|2023||Fast way to ship a support agent trained on your site and docs, popular with small teams.
+tidio-lyro|Tidio Lyro|https://www.tidio.com/lyro-ai-chatbot/||Tidio|Proprietary|proprietary|saas|growing|vendor||text||any|freemium|2013||Conversational AI for small e-commerce businesses, priced per resolved conversation.
+
+@L10.gtm-agents
+apollo-io|Apollo.io|https://www.apollo.io/||Apollo.io|Proprietary|proprietary|saas|established|vendor||text||any|freemium|2015||Sales intelligence database with AI research and sequencing built on top of its contact graph.
+outreach|Outreach|https://www.outreach.io/||Outreach|Proprietary|proprietary|saas|established|vendor||text||any|enterprise|2014||Sales execution platform with AI deal assistance and automated follow-up across the pipeline.
+salesloft|Salesloft|https://www.salesloft.com/||Salesloft|Proprietary|proprietary|saas|established|vendor||text,audio||any|enterprise|2011||Revenue orchestration with conversation intelligence and AI-prioritised seller actions.
+gong|Gong|https://www.gong.io/||Gong|Proprietary|proprietary|saas|established|vendor||audio,text||any|enterprise|2015||Revenue intelligence built on recorded customer conversations, the category-defining product for call analysis.
+nooks|Nooks|https://www.nooks.ai/||Nooks|Proprietary|proprietary|saas|growing|vendor||audio,text||any|paid|2020||AI sales assistant platform combining parallel dialling, call coaching and automated prospect research.
+qualified-piper|Qualified Piper|https://www.qualified.com/piper||Qualified|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2018||Inbound SDR agent that engages website visitors in real time and books meetings from the pipeline it creates.
+artisan|Artisan|https://www.artisan.co/||Artisan|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2023||AI sales employees handling research, outbound and follow-up inside one workspace.
+common-room|Common Room|https://www.commonroom.io/||Common Room|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2020||Signal capture across community, product and social data, with agents acting on buying intent.
+rox|Rox|https://www.rox.com/||Rox|Proprietary|proprietary|saas|emerging|vendor||text||any|paid|2023||Agent swarms that work an account portfolio alongside sellers, grounded in CRM and product usage data.
+
+@L10.vertical-agents
+casetext-cocounsel|CoCounsel|https://www.thomsonreuters.com/en/artificial-intelligence/cocounsel||Thomson Reuters|Proprietary|proprietary|saas|established|vendor||text||any|enterprise|2023||Legal AI assistant grounded in Westlaw and Practical Law, acquired by Thomson Reuters.
+luminance|Luminance|https://www.luminance.com/||Luminance|Proprietary|proprietary|saas|established|vendor||text||any|enterprise|2015||Contract analysis and negotiation with its own legal-domain models trained on millions of agreements.
+robin-ai|Robin AI|https://www.robinai.com/||Robin AI|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2019||Contract review and drafting inside Word, combining models with a supervising legal team.
+spellbook|Spellbook|https://www.spellbook.legal/||Spellbook|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2021||Transactional contract drafting and review for small and mid-sized law firms, embedded in Word.
+eve-legal|Eve|https://www.eve.legal/||Eve|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2023||Case intelligence for plaintiff-side firms, running discovery, demand letters and case strategy.
+nabla|Nabla|https://www.nabla.com/||Nabla|Proprietary|proprietary|saas|growing|vendor||audio,text||any|enterprise|2018||Ambient clinical assistant generating notes and orders during the consultation, deployed across many health systems.
+suki-ai|Suki|https://www.suki.ai/||Suki|Proprietary|proprietary|saas|growing|vendor||audio,text||any|enterprise|2017||Voice-first clinical documentation assistant with deep EHR write-back integrations.
+heidi-health|Heidi Health|https://www.heidihealth.com/||Heidi Health|Proprietary|proprietary|saas|growing|vendor||audio,text||any|freemium|2019||Clinician-designed ambient scribe with fast international expansion and a generous free tier.
+freed|Freed|https://www.getfreed.ai/||Freed|Proprietary|proprietary|saas|growing|vendor||audio,text||any|paid|2022||AI medical scribe aimed at independent clinicians rather than enterprise health systems.
+alphasense|AlphaSense|https://www.alpha-sense.com/||AlphaSense|Proprietary|proprietary|saas|established|vendor||text||any|enterprise|2011||Market intelligence search over filings, transcripts and broker research with generative summarisation.
+rogo|Rogo|https://www.rogo.ai/||Rogo|Proprietary|proprietary|saas|growing|vendor||text,tabular||any|enterprise|2021||Financial analysis agents for investment banks that build models and decks from firm and market data.
+anterior|Anterior|https://www.anterior.com/||Anterior|Proprietary|proprietary|saas|growing|vendor||text||any|enterprise|2022||Clinical reasoning agents for payer utilisation management, with auditable decision rationale.
+sword-health|Sword Health|https://swordhealth.com/||Sword Health|Proprietary|proprietary|saas|established|vendor||video,text||any|enterprise|2015||AI clinical care for musculoskeletal and mental health, one of the largest deployed digital care programmes.
+
+@L10.agentic-commerce
+shopify-sidekick|Shopify Sidekick|https://www.shopify.com/magic||Shopify|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2023||Merchant-side agent that runs store operations and exposes catalogues to external shopping agents.
+paypal-agentic-commerce|PayPal Agentic Commerce|https://developer.paypal.com/||PayPal|Proprietary|proprietary|saas|emerging|vendor||text|ap2|any|usage-based|2025||Agent-ready checkout and merchant tooling so purchases can complete inside a conversation.
+firmly-ai|Firmly.ai|https://firmly.ai/||Firmly.ai|Proprietary|proprietary|saas|emerging|vendor||text||any|enterprise|2021||Headless commerce infrastructure that makes a merchant's catalogue transactable from any AI surface.
+google-ai-mode-shopping|Google AI Mode Shopping|https://blog.google/products/shopping/||Google|Proprietary|proprietary|saas|growing|vendor||text,image||tpu|free|2025||Agentic shopping in Search with virtual try-on and agent-executed checkout at a target price.
+amazon-buy-for-me|Amazon Buy For Me|https://www.amazon.com/||Amazon|Proprietary|proprietary|saas|emerging|vendor||text||any|free|2025||Lets Amazon's app complete a purchase on a third-party merchant site on the shopper's behalf.
+stripe-agent-toolkit|Stripe Agent Toolkit|https://stripe.com/agents|https://github.com/stripe/agent-toolkit|Stripe|MIT|open-source|hybrid|growing|vendor||text|mcp,ap2|any|usage-based|2024||SDK and MCP server giving agents scoped, revocable ability to move money through Stripe.
+
+@L10.software-delivery
+sourcery|Sourcery|https://sourcery.ai/||Sourcery|Proprietary|proprietary|hybrid|growing|vendor||code||any|freemium|2019||Automated code review and refactoring suggestions, in the IDE and on pull requests.
+ellipsis|Ellipsis|https://www.ellipsis.dev/||Ellipsis|Proprietary|proprietary|saas|emerging|vendor||code||any|paid|2023||Reviews pull requests and pushes fixes as commits, rather than only leaving comments.
+korbit|Korbit AI|https://www.korbit.ai/||Korbit|Proprietary|proprietary|saas|growing|vendor||code||any|paid|2020||Code review agent that reports developer-level quality metrics alongside its findings.
+diffblue|Diffblue|https://www.diffblue.com/||Diffblue|Proprietary|proprietary|hybrid|established|vendor||code||any|enterprise|2016||Reinforcement-learning unit test generation for Java that writes compiling, passing tests without an LLM.
+sentry-seer|Sentry Seer|https://sentry.io/product/seer/||Sentry|Proprietary|proprietary|saas|growing|vendor||code||any|paid|2025||Root-causes production errors from real stack traces and telemetry, then opens a pull request with a fix.
+datadog-bits-ai|Datadog Bits AI|https://www.datadoghq.com/product/bits-ai/||Datadog|Proprietary|proprietary|saas|growing|vendor||text,code||any|enterprise|2023||Incident copilot that investigates across Datadog telemetry and drafts the postmortem.
+incident-io-ai|incident.io AI|https://incident.io/ai||incident.io|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2021||Investigation and comms agents inside incident response, drafting updates and summarising timelines.
+rootly-ai|Rootly AI|https://rootly.com/||Rootly|Proprietary|proprietary|saas|growing|vendor||text||any|paid|2020||On-call and incident management with agents that triage alerts and assemble the retrospective.
+momentic|Momentic|https://momentic.ai/||Momentic|Proprietary|proprietary|saas|growing|vendor||code,image||any|paid|2023||AI end-to-end testing where tests are written in natural language and self-heal when the UI changes.
+baz|Baz|https://baz.co/||Baz|Proprietary|proprietary|saas|emerging|vendor||code||any|paid|2023||Change-centric code review that reasons about API and behavioural impact rather than line diffs.
+
+@L10.analytics-agents
+tableau-pulse|Tableau Pulse|https://www.tableau.com/products/tableau-pulse||Salesforce|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|enterprise|2024||Metric-layer digests that explain movements in your KPIs in language, pushed to where people work.
+power-bi-copilot|Power BI Copilot|https://www.microsoft.com/en-us/power-platform/products/power-bi||Microsoft|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|paid|2023||Natural-language report authoring and DAX generation inside the most-deployed BI tool in the enterprise.
+looker-conversational-analytics|Looker Conversational Analytics|https://cloud.google.com/looker||Google|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|enterprise|2024||Question answering grounded in LookML's governed semantic model, so metrics keep one definition.
+zenlytic|Zenlytic|https://www.zenlytic.com/||Zenlytic|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|paid|2020||Self-serve analytics with Zoë, an agent that only answers through a curated metrics layer.
+omni-ai|Omni|https://omni.co/||Omni|Proprietary|proprietary|saas|growing|vendor||tabular,text||any|paid|2022||BI platform blending spreadsheet-style exploration with a governed model and AI query generation.
+numbers-station|Numbers Station|https://numbersstation.ai/||Numbers Station|Proprietary|proprietary|saas|emerging|vendor||tabular,text||any|enterprise|2021||Multi-agent analytics from Stanford foundation-model research, with a knowledge layer over the warehouse.
+dataherald|Dataherald|https://www.dataherald.com/|https://github.com/Dataherald/dataherald|Dataherald|Apache-2.0|open-source|hybrid|growing|vendor||tabular,text||any|freemium|2023||Open natural-language-to-SQL engine designed to be embedded in a product rather than used as a BI tool.

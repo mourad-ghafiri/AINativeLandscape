@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Native Landscape</title>
+<meta name="description" content="An open, layered taxonomy and interactive canvas of the AI-native stack — from silicon to agents to applications. Includes the AINL specification.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2316191d'/><text x='16' y='21' font-family='monospace' font-size='13' font-weight='bold' text-anchor='middle' fill='%23faf9f7'>AI</text></svg>">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/list.css">
+<link rel="stylesheet" href="assets/css/canvas.css">
+<link rel="stylesheet" href="assets/css/spec.css">
+</head>
+<body>
+<a class="skip-link" href="#stage">Skip to content</a>
+
+<header class="hdr">
+  <a class="brand" href="#/canvas">
+    <span class="brand__mark" aria-hidden="true">AI</span>
+    <span class="brand__txt">
+      <span class="brand__name">AI Native Landscape</span>
+      <span class="brand__sub" id="brandVersion">AINL v0.1</span>
+    </span>
+  </a>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tab-canvas" data-view="canvas" aria-selected="true"  aria-controls="panel-canvas">Canvas</button>
+    <button class="tab" role="tab" id="tab-list"   data-view="list"   aria-selected="false" aria-controls="panel-list">List</button>
+    <button class="tab" role="tab" id="tab-spec"   data-view="spec"   aria-selected="false" aria-controls="panel-spec">Spec</button>
+    <button class="tab" role="tab" id="tab-data"   data-view="data"   aria-selected="false" aria-controls="panel-data">Data</button>
+  </nav>
+
+  <div class="search">
+    <span class="search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span>
+    <input id="q" type="search" placeholder="Search projects…" autocomplete="off" spellcheck="false" aria-label="Search the landscape">
+    <span class="search__kbd" aria-hidden="true">/</span>
+  </div>
+
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle colour theme" title="Toggle theme">
+    <svg class="icon-btn__moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A6 6 0 1 1 6.4 2.5a4.8 4.8 0 0 0 7.1 7.1Z"/></svg>
+    <svg class="icon-btn__sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 .8v1.8M8 13.4v1.8M15.2 8h-1.8M2.6 8H.8M13.1 2.9l-1.3 1.3M4.2 11.8l-1.3 1.3M13.1 13.1l-1.3-1.3M4.2 4.2 2.9 2.9"/></svg>
+  </button>
+</header>
+
+<div class="shell" id="shell">
+  <aside class="rail" id="rail" aria-label="Filters">
+    <div class="rail__top">
+      <span class="rail__count"><b id="shownCount">0</b> <span class="muted">of <span id="totalCount">0</span></span></span>
+      <button class="rail__clear" id="clearBtn" hidden>clear</button>
+    </div>
+    <div id="filters"></div>
+  </aside>
+
+  <main class="stage" id="stage">
+
+    <!-- ══ CANVAS ══════════════════════════════════════════════════════════ -->
+    <div class="panel is-active" id="panel-canvas" role="tabpanel" aria-labelledby="tab-canvas">
+      <div class="cv-viewport" id="cvViewport">
+        <div class="cv-canvas" id="cvCanvas">
+          <svg class="cv-arcs" id="cvArcs" aria-hidden="true"></svg>
+        </div>
+
+        <div class="cv-bar" id="cvBar" role="group" aria-label="Protocol overlay"></div>
+
+        <div class="cv-ctl" id="cvCtl" role="group" aria-label="Zoom">
+          <button type="button" data-act="out" aria-label="Zoom out">−</button>
+          <span class="cv-ctl__z" aria-live="off">100%</span>
+          <button type="button" data-act="in" aria-label="Zoom in">+</button>
+          <button type="button" data-act="fit" title="Fit the whole landscape (0)">fit</button>
+          <button type="button" data-act="reset" title="Actual size">1:1</button>
+        </div>
+
+        <div class="cv-mini" id="cvMini" aria-hidden="true"><div class="cv-mini__inner" id="cvMiniInner"></div></div>
+        <div class="cv-note" id="cvNote" role="status"></div>
+      </div>
+    </div>
+
+    <!-- ══ LIST ════════════════════════════════════════════════════════════ -->
+    <div class="panel" id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+      <div class="list-wrap">
+        <div class="intro">
+          <h1>The AI-native stack, indexed.</h1>
+          <p>Every project in the landscape with what it does and why it sits where it sits. The Canvas answers <em>where</em>; this answers <em>what</em>.</p>
+          <div class="intro__meta" id="introMeta"></div>
+        </div>
+        <div id="list"></div>
+        <div class="empty" id="listEmpty" hidden>
+          <p>No projects match these filters.</p>
+          <p><button class="rail__clear" data-clear>Clear all filters</button></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SPEC ════════════════════════════════════════════════════════════ -->
+    <div class="panel" id="panel-spec" role="tabpanel" aria-labelledby="tab-spec" hidden>
+      <div class="doc-wrap">
+        <nav class="doc-toc" id="docToc" aria-label="Specification contents"></nav>
+        <article class="doc" id="doc">
+<h1>The AI Native Landscape Specification</h1>
+<p class="lede">A proposed open standard for describing the AI-native ecosystem: an eleven-layer taxonomy with stable identifiers, an item schema that is a strict superset of the CNCF <code>landscape2</code> format, orthogonal facets, placement rules, objective rubrics, and a governance model. Version 0.1 — a proposal, offered for critique.</p>
+
+<h2 id="s-why">1. Why this exists</h2>
+
+<p>The CNCF Landscape works, and it does not work because it is a poster. It works because it is <strong>a taxonomy with a schema and a governance process</strong>. <code>landscape.yml</code> defines <code>category → subcategory → item</code>; every item carries structured metadata; the interactive site is a thin renderer over that file. Anyone can fork the data, validate it, and argue about a placement in a pull request.</p>
+
+<p>Nothing equivalent exists for AI-native systems. What exists is fragmented, and none of it is a standard:</p>
+
+<div class="scroll-x">
+<table>
+<thead><tr><th>Prior art</th><th>What it is</th><th>Why it is not sufficient</th></tr></thead>
+<tbody>
+<tr><td><strong>CNCF AI Native Landscape</strong></td><td>A 2026 restructure of the CNAI landscape into four workload categories — AI&nbsp;Agents, Inference, Training, Data — plus an AI Native Infra layer.</td><td>Cloud-native-centric and deliberately narrow. No room for harnesses, memory, context engineering, interop protocols, evaluation, or applications. Agents get two subcategories.</td></tr>
+<tr><td><strong>LF AI &amp; Data Landscape</strong></td><td>An open-source project map for AI and data, built on the same landscape tooling.</td><td>Organised around open source projects and foundation membership, not around the agentic stack. Proprietary components that dominate production are structurally out of scope.</td></tr>
+<tr><td><strong>MAD Landscape</strong></td><td>An annual investor market map of machine learning, AI and data companies.</td><td>Company-centric and editorial. Published as an image, with no machine-readable data, no schema, no placement rules, and no way to contribute a correction.</td></tr>
+<tr><td><strong>Vendor "AI stack" diagrams</strong></td><td>Blog-post layer cakes — models, tools, memory, frameworks, evals.</td><td>Genuinely useful mental models, but each is a snapshot with no identifiers, no criteria, and no mechanism for anyone else to build on it.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>So the field has plenty of maps and no <em>map format</em>. AINL is an attempt at the format. The landscape rendered on the other tabs is the reference implementation, not the point.</p>
+
+<blockquote><p><strong>What AINL is not.</strong> It is not a ranking, a quadrant, a buyer's guide, or an endorsement. There is no leader tier. Every claim an item makes in this dataset is one that can be checked against a licence file, a repository, or a public specification.</p></blockquote>
+
+<h2 id="s-principles">2. Design principles</h2>
+
+<p>Eight rules decide every structural question. When a placement is contested, the argument should reduce to which of these applies.</p>
+
+<div class="cards">
+<div class="card"><div class="card__k">P1</div><div class="card__t">Layered by dependency, not by hype</div><div class="card__d">Layer <em>n</em> consumes layer <em>n−1</em>. An item's layer is decided by what it provides, never by what it markets itself as. This is why "AI platform" is not a category.</div></div>
+<div class="card"><div class="card__k">P2</div><div class="card__t">Placement by job-to-be-done</div><div class="card__d">An item is placed by the problem it solves, not the technology it is built on. Mem0 is Agent Memory, not a vector database, even though it uses one.</div></div>
+<div class="card"><div class="card__k">P3</div><div class="card__t">Exactly one primary placement</div><div class="card__d">One <code>subcategory</code> per item. Cross-listing uses <code>also_in</code> (maximum two), which renders as a ghost tile pointing home. Double-counting is what makes market maps unfalsifiable.</div></div>
+<div class="card"><div class="card__k">P4</div><div class="card__t">Facets are filters, not categories</div><div class="card__d">Licence, deployment, modality, maturity and protocol support are orthogonal to placement. They never become categories. This single rule removes most of the taxonomy fights.</div></div>
+<div class="card"><div class="card__k">P5</div><div class="card__t">Stable identifiers, permanently</div><div class="card__d"><code>L7.agent-frameworks</code> and <code>ainl:item/langgraph</code> never change meaning. Renames add an alias. Dead projects are marked <code>archived</code>, never deleted — the history of a landscape is part of its value.</div></div>
+<div class="card"><div class="card__k">P6</div><div class="card__t">A CNCF-compatible superset</div><div class="card__d">Every AINL item projects losslessly onto a <code>landscape2</code> item. AI-specific fields live under <code>ai</code> so export is a field projection, not a rewrite. Compatibility is a design constraint, not an afterthought.</div></div>
+<div class="card"><div class="card__k">P7</div><div class="card__t">Evidence over vibes</div><div class="card__d">Every openness and maturity value has an objective test. Where a fact is unknown the field is <code>null</code> and the gap is reported, rather than being filled with a plausible guess.</div></div>
+<div class="card"><div class="card__k">P8</div><div class="card__t">Protocols are first-class</div><div class="card__d">Specifications get their own layer, and every item declares which ones it speaks. A landscape without this is a vendor directory; with it, it is an architecture you can reason about.</div></div>
+</div>
+
+<h2 id="s-taxonomy">3. The taxonomy</h2>
+
+<p>Eleven layers, ordered by dependency, subdividing into 86 categories. Each category carries a definition and a two-sided inclusion test, because a category without an exclusion rule will absorb everything adjacent to it within a year.</p>
+
+<p>This section is generated directly from <code>data/taxonomy.js</code> — the same file the map renders from — so the published definitions and the deployed classifier cannot drift apart.</p>
+
+<div id="specTaxonomy"></div>
+
+<h2 id="s-schema">4. The item schema</h2>
+
+<p>Five required fields, and everything AI-specific namespaced under <code>ai</code>. The full annotated example and the CNCF projection table are on the <button class="fbtn" data-goview="data">Data</button> tab.</p>
+
+<div class="scroll-x">
+<table>
+<thead><tr><th>Field</th><th>Req.</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>yes</td><td>Stable kebab-case identifier. Never reused, never repurposed.</td></tr>
+<tr><td><code>name</code></td><td>yes</td><td>The project's own preferred spelling and capitalisation.</td></tr>
+<tr><td><code>homepage_url</code></td><td>yes</td><td>Canonical entry point.</td></tr>
+<tr><td><code>description</code></td><td>yes</td><td>At most 220 characters. Says what it does and what distinguishes it. No marketing adjectives.</td></tr>
+<tr><td><code>subcategory</code></td><td>yes</td><td>Exactly one, from the taxonomy above.</td></tr>
+<tr><td><code>also_in[]</code></td><td>—</td><td>At most two secondary placements. Renders as a ghost tile.</td></tr>
+<tr><td><code>repo_url</code>, <code>license</code>, <code>org</code>, <code>aliases[]</code>, <code>logo</code></td><td>—</td><td>Provenance. <code>license</code> is an SPDX identifier or the literal <code>Proprietary</code>. A null <code>logo</code> means the renderer generates a monogram.</td></tr>
+<tr><td><code>ai.openness</code></td><td>yes</td><td>One of six values — see §6.1.</td></tr>
+<tr><td><code>ai.deployment[]</code></td><td>yes</td><td><code>self-hosted</code> · <code>saas</code> · <code>hybrid</code> · <code>on-device</code> · <code>specification</code></td></tr>
+<tr><td><code>ai.maturity</code></td><td>yes</td><td>One of five values — see §6.2.</td></tr>
+<tr><td><code>ai.governance</code>, <code>ai.foundation</code></td><td>yes / —</td><td>Who decides the roadmap. <code>foundation</code> governance requires naming the foundation.</td></tr>
+<tr><td><code>ai.modality[]</code></td><td>yes</td><td>What it operates on: text, code, image, audio, video, embedding, 3d, robotics, tabular, multimodal, any.</td></tr>
+<tr><td><code>ai.protocols[]</code></td><td>—</td><td>Specifications from L8 that it implements. This is the field that turns the landscape into a graph.</td></tr>
+<tr><td><code>ai.accelerator[]</code></td><td>yes</td><td>Hardware it targets, or <code>n-a</code> for specifications.</td></tr>
+<tr><td><code>ai.pricing</code>, <code>ai.first_release</code></td><td>yes / —</td><td>Commercial model, and the year it first shipped publicly.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s-placement">5. Placement rules</h2>
+
+<p>Applied in order. The first rule that resolves the question wins.</p>
+
+<ol>
+<li><strong>Dependency rule.</strong> Place at the highest layer where the item <em>provides</em> value, not at the layers it consumes. A gateway that calls models is infrastructure (L1), not a model (L3).</li>
+<li><strong>Harness rule.</strong> If an end user can run it and get work done without writing agent code, it is a harness (L7 harness categories). If you import it and write the loop yourself, it is a framework. If it deploys and governs a fleet of them, it is a control plane. Conflating these three is the single most common error in existing AI maps.</li>
+<li><strong>Model versus runtime rule.</strong> Weights go to L3. The thing that executes weights goes to L5. A vendor that ships both gets two entries only if both are independently adoptable.</li>
+<li><strong>Specification versus implementation rule.</strong> The document goes to L8. Servers, SDKs and gateways that implement it go to their functional layer and declare it in <code>ai.protocols</code>.</li>
+<li><strong>Buyer rule.</strong> If the buyer is a business user rather than an engineer assembling a stack, it belongs in L10.</li>
+<li><strong>Tie-break.</strong> When two placements are equally defensible, choose the one where a person searching for that <em>job</em> would look first. Record the runner-up in <code>also_in</code> and move on. A taxonomy that cannot tolerate an imperfect placement will never be finished.</li>
+</ol>
+
+<h2 id="s-rubrics">6. Rubrics</h2>
+
+<h3 id="s-openness">6.1 Openness</h3>
+
+<p>"Open" is the most abused word in this ecosystem. AINL replaces it with six testable values, adapted from the LF AI &amp; Data <a href="https://isitopen.ai/" target="_blank" rel="noopener noreferrer">Model Openness Framework</a>.</p>
+
+<div class="scroll-x">
+<table>
+<thead><tr><th>Value</th><th>Test</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>open-source</code></td><td>All shipped code under an OSI-approved licence.</td><td>vLLM (Apache-2.0)</td></tr>
+<tr><td><code>open-weights</code></td><td>Weights downloadable under a licence with no field-of-use restriction.</td><td>Qwen (Apache-2.0)</td></tr>
+<tr><td><code>open-weights-restricted</code></td><td>Weights downloadable, but the licence restricts use, scale, or downstream naming.</td><td>Llama (Community Licence)</td></tr>
+<tr><td><code>source-available</code></td><td>Source is readable but the licence is not OSI-approved.</td><td>Restate (BUSL-1.1)</td></tr>
+<tr><td><code>proprietary</code></td><td>Neither source nor weights are distributed.</td><td>Claude, Cursor</td></tr>
+<tr><td><code>specification</code></td><td>The item is a document, not software.</td><td>MCP, A2A, C2PA</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s-maturity">6.2 Maturity</h3>
+
+<p>Maturity measures adoption reality, not quality and not age alone. There is no "leader" value, by design.</p>
+
+<div class="scroll-x">
+<table>
+<thead><tr><th>Value</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td><code>emerging</code></td><td>Less than about a year public, or pre-1.0 with breaking changes expected.</td></tr>
+<tr><td><code>growing</code></td><td>Stable release line, named production users, active maintenance cadence.</td></tr>
+<tr><td><code>established</code></td><td>Multiple years in production across many organisations, or hosted by a neutral foundation.</td></tr>
+<tr><td><code>de-facto-standard</code></td><td>Competitors implement compatibility <em>with it</em>. This is the observable test: the OpenAI API shape, MCP, PyTorch, Kubernetes and GGUF all pass it; a merely popular project does not.</td></tr>
+<tr><td><code>archived</code></td><td>No longer maintained. Retained in the dataset, hidden by default, never deleted.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s-governance">7. Governance</h2>
+
+<h3 id="s-contrib">7.1 Contributing an item</h3>
+<ul>
+<li>One item is one pull request against <code>data/_src/L*.psv</code>. <code>node tools/build.mjs</code> must pass with zero errors before review.</li>
+<li>The proposer states which placement rule (§5) puts the item where they put it.</li>
+<li><code>ai.openness</code> must cite the licence file. <code>ai.maturity</code> must cite evidence — a release history, a foundation listing, or a named production user.</li>
+<li>Self-nomination is welcome and carries no penalty. Marketing language in <code>description</code> is the most common reason a submission is sent back.</li>
+</ul>
+
+<h3 id="s-lifecycle">7.2 Lifecycle</h3>
+<ul>
+<li><strong>Nothing is deleted.</strong> Dead projects become <code>maturity: archived</code>. Acquisitions update <code>org</code> and keep the <code>id</code>.</li>
+<li><strong>Categories are added, never renamed.</strong> A rename is an alias. A merge requires a redirect entry so old links survive.</li>
+<li><strong>Quarterly taxonomy review.</strong> A category that has held fewer than four items for two consecutive reviews is a candidate for merging; a category above about fifteen is a candidate for splitting.</li>
+<li><strong>Layers are the stable part.</strong> Adding or removing a layer is a major version change.</li>
+</ul>
+
+<h2 id="s-conformance">8. Conformance</h2>
+
+<p>Any project may publish an AINL-conformant dataset. Three levels, each subsuming the previous:</p>
+
+<div class="cards">
+<div class="card"><div class="card__k">Level 1</div><div class="card__t">Structural</div><div class="card__d">Publishes items with all required fields, placed against published AINL subcategory identifiers.</div></div>
+<div class="card"><div class="card__k">Level 2</div><div class="card__t">Faceted</div><div class="card__d">Additionally populates the complete <code>ai</code> block, so the dataset is filterable and comparable across publishers.</div></div>
+<div class="card"><div class="card__k">Level 3</div><div class="card__t">Interoperable</div><div class="card__d">Additionally publishes a valid CNCF <code>landscape.yml</code> projection, so the data can be consumed by existing landscape tooling unchanged.</div></div>
+</div>
+
+<p>This landscape is Level&nbsp;2 conformant today. The projection table required for Level&nbsp;3 is specified on the Data tab.</p>
+
+<h2 id="s-limits">9. Known limitations</h2>
+
+<ul>
+<li><strong>It is a snapshot with a timestamp.</strong> A layer like L7 turns over faster than any quarterly review cycle. Treat category structure as durable and item membership as perishable.</li>
+<li><strong>Coverage is uneven by construction.</strong> Layers where the author has less direct exposure — vertical applications especially — are shallower than L5 through L9. The per-category counts on the Data tab make this visible rather than hiding it.</li>
+<li><strong>Some facts are inherently contested.</strong> "First release" for a project that was renamed, or the openness class of a licence still being litigated, are judgement calls. They are recorded as judgement calls, not as facts.</li>
+<li><strong>The L7 harness/framework/control-plane split is the most opinionated thing here.</strong> It is also the part most likely to be proven right or wrong quickly, which is exactly why it is stated as a rule rather than left implicit.</li>
+</ul>
+</article>
+      </div>
+    </div>
+
+    <!-- ══ DATA ════════════════════════════════════════════════════════════ -->
+    <div class="panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <div class="doc-wrap doc-wrap--single"><article class="doc" id="dataDoc"></article></div>
+    </div>
+
+  </main>
+</div>
+
+<button class="rail-toggle" id="railToggle" aria-controls="rail" aria-expanded="false">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M4.5 8h7M6.5 12h3"/></svg>
+  Filters <span class="mono" id="railToggleN"></span>
+</button>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailName" hidden></aside>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="data/taxonomy.js"></script>
+<script src="data/landscape.js"></script>
+<script src="data/logos.js"></script>
+<script src="data/logo-overrides.js"></script>
+<script src="js/monogram.js"></script>
+<script src="js/store.js"></script>
+<script src="js/search.js"></script>
+<script src="js/rail.js"></script>
+<script src="js/view-canvas.js"></script>
+<script src="js/minimap.js"></script>
+<script src="js/overlay.js"></script>
+<script src="js/view-list.js"></script>
+<script src="js/view-spec.js"></script>
+<script src="js/view-data.js"></script>
+<script src="js/detail.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
