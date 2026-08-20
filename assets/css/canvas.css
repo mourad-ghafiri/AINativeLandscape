@@ -1,0 +1,223 @@
+/* AINL — the strata canvas.
+ *
+ * Eleven full-width bands, L0 at the BOTTOM, L10 at the top: the poster is the
+ * architecture, and dependency flows upward. Pan/zoom happens on one transform.
+ *
+ * The rule that makes semantic zoom work: GEOMETRY IS CONSTANT. Every tile
+ * permanently reserves its label strip, so changing level-of-detail only toggles
+ * visibility — the poster never reflows under the cursor while you are zooming.
+ */
+
+.cv-viewport {
+  position: relative;
+  height: calc(100vh - var(--header-h));
+  overflow: hidden;
+  cursor: grab;
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--paper);
+  background-blend-mode: normal;
+  touch-action: none;
+}
+.cv-viewport::before {                       /* fade the graph paper out */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 20%, var(--paper) 88%);
+}
+.cv-viewport.is-panning { cursor: grabbing; }
+
+.cv-canvas {
+  position: absolute; top: 0; left: 0;
+  width: var(--canvas-w);
+  transform-origin: 0 0;
+  will-change: transform;
+  padding: var(--s7) var(--s6) var(--s8);
+  display: flex; flex-direction: column; gap: var(--s5);
+}
+
+/* ── Stratum (one layer) ────────────────────────────────────────────────── */
+.stratum { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.stratum + .stratum { border-top: 1px solid var(--rule); padding-top: var(--s5); }
+
+.stratum__hd {
+  transform: scale(var(--counter-lg, 1)); transform-origin: 0 0;
+  display: flex; flex-direction: column; gap: 2px;
+  width: 210px;
+}
+.stratum__id {
+  font-family: var(--mono); font-size: var(--fs-2xl); font-weight: 700;
+  letter-spacing: -.05em; line-height: .9; color: var(--ink);
+}
+.stratum__name {
+  margin: 0; font-size: var(--fs-md); font-weight: 640; line-height: 1.2;
+  letter-spacing: -.012em; color: var(--ink); max-width: 128px;
+}
+.stratum__n { font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-3); }
+.stratum__hd:hover .stratum__id { color: var(--accent); }
+
+.stratum__body { display: flex; flex-wrap: wrap; gap: var(--s3); align-content: flex-start; }
+
+/* ── Category box ───────────────────────────────────────────────────────── */
+.cat {
+  --cols: 4;
+  border: 1px solid var(--rule);
+  border-radius: var(--r2);
+  background: var(--paper-2);
+  padding: 5px;
+  display: flex; flex-direction: column; gap: 4px;
+  width: calc(var(--cols) * (var(--tile) + var(--tile-gap)) + 10px);
+  scroll-margin: 40vh 40vw;
+}
+.cat.is-flash { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
+
+.cat__hd {
+  display: flex; align-items: baseline; gap: 5px; padding: 1px 2px 3px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1px;
+}
+.cat__name {
+  margin: 0; font-size: var(--fs-2xs); font-weight: 650;
+  text-transform: uppercase; letter-spacing: .055em; color: var(--ink-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cat__n { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--ink-3); margin-left: auto; }
+
+.cat__grid { display: grid; grid-template-columns: repeat(var(--cols), var(--tile)); gap: var(--tile-gap); }
+
+/* ── Tile ───────────────────────────────────────────────────────────────── */
+.tl {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: var(--tile); padding: 0;
+  border-radius: var(--r2);
+  transition: transform .1s var(--ease), filter .16s var(--ease), opacity .16s var(--ease);
+}
+.tl__chip {
+  position: relative;
+  width: var(--tile); height: var(--tile);
+  border-radius: var(--r2);
+  background: var(--chip);                 /* always light — brand marks are
+                                              designed for a light ground */
+  box-shadow: inset 0 0 0 1px #16191d14;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.tl__chip img { width: 74%; height: 74%; object-fit: contain; display: block; }
+.tl__chip--mono {
+  font-family: var(--mono); font-weight: 700; font-size: 15px;
+  letter-spacing: -.05em; color: #4a4f56;
+  background: repeating-linear-gradient(45deg, var(--chip), var(--chip) 5px, #eeece7 5px, #eeece7 10px);
+}
+.tl__name {
+  /* Space is reserved at every zoom level; only visibility changes. */
+  height: var(--tile-label); line-height: var(--tile-label);
+  font-size: var(--fs-2xs); color: var(--ink-2);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  visibility: hidden;
+}
+.tl:hover { transform: translateY(-2px); }
+.tl:hover .tl__chip { box-shadow: inset 0 0 0 1px #16191d1f, 0 3px 10px -3px #16191d59; }
+.tl:focus-visible .tl__chip { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Ghost: a cross-listed item whose primary home is another category (P3). */
+.tl--ghost .tl__chip { opacity: .58; box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.tl--ghost .tl__chip::after {
+  content: "↗"; position: absolute; top: 1px; right: 3px;
+  font-size: 9px; line-height: 1; color: var(--ink-3);
+}
+
+/* ── Semantic zoom ──────────────────────────────────────────────────────── */
+.cv-canvas.z-near .tl__name { visibility: visible; }
+.cv-canvas.z-far .cat__hd  { opacity: .82; }
+.cv-canvas.z-far .tl__chip { box-shadow: none; }
+.cv-canvas.z-far .tl:hover { transform: none; }
+
+/* ── Filter state: DIM, never remove. The map must not move under you. ──── */
+.cv-canvas.is-filtering .tl { filter: grayscale(1); opacity: .13; }
+.cv-canvas.is-filtering .tl.is-hit { filter: none; opacity: 1; }
+.cv-canvas.is-filtering .tl.is-hit .tl__chip { box-shadow: 0 0 0 2px var(--accent-ring); }
+.cv-canvas.is-filtering .cat { opacity: .55; }
+.cv-canvas.is-filtering .cat.has-hit { opacity: 1; border-color: var(--rule-strong); }
+
+/* ── Protocol overlay ───────────────────────────────────────────────────── */
+.cv-arcs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.cv-arcs path { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .38; }
+.cv-arcs circle { fill: var(--accent); }
+.cv-canvas.is-overlay .tl.is-hit .tl__chip { box-shadow: 0 0 0 2px var(--accent), 0 0 14px -2px var(--accent-ring); }
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+.cv-ctl {
+  position: absolute; left: var(--s4); bottom: var(--s4); z-index: 6;
+  display: flex; align-items: center; gap: 2px; padding: 3px;
+  background: var(--paper); border: 1px solid var(--rule-strong);
+  border-radius: 100px; box-shadow: var(--shadow);
+}
+.cv-ctl button {
+  min-width: 30px; height: 26px; padding: 0 9px; border-radius: 100px;
+  font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-2);
+}
+.cv-ctl button:hover { background: var(--paper-3); color: var(--ink); }
+.cv-ctl__z { min-width: 46px; text-align: center; color: var(--ink-3); pointer-events: none; }
+
+/* ── Minimap ────────────────────────────────────────────────────────────── */
+.cv-mini {
+  position: absolute; right: var(--s4); bottom: var(--s4); z-index: 6;
+  width: 168px; padding: 6px;
+  background: var(--paper); border: 1px solid var(--rule-strong);
+  border-radius: var(--r2); box-shadow: var(--shadow);
+  cursor: crosshair;
+}
+.cv-mini__inner { position: relative; width: 100%; }
+.cv-mini__cat { position: absolute; background: var(--ink-3); opacity: .3; border-radius: 1px; }
+.cv-mini__cat.has-hit { background: var(--accent); opacity: .95; }
+.cv-mini__band { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rule); }
+.cv-mini__vp {
+  position: absolute; border: 1.5px solid var(--accent);
+  background: var(--accent-wash); border-radius: 2px; pointer-events: none;
+}
+.cv-mini__lbl {
+  font-family: var(--mono); font-size: 8px; color: var(--ink-3);
+  position: absolute; left: 1px; transform: translateY(-1px);
+}
+
+/* ── Overlay bar (protocol picker) ──────────────────────────────────────── */
+.cv-bar {
+  position: absolute; left: 50%; top: var(--s3); transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: var(--s2);
+  padding: 5px 6px 5px var(--s3);
+  background: var(--paper); border: 1px solid var(--rule-strong);
+  border-radius: 100px; box-shadow: var(--shadow);
+  max-width: min(860px, 92vw); overflow-x: auto; scrollbar-width: none;
+}
+.cv-bar::-webkit-scrollbar { display: none; }
+.cv-bar__lbl {
+  font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ink-3); white-space: nowrap;
+}
+.cv-bar button {
+  font-family: var(--mono); font-size: var(--fs-xs); white-space: nowrap;
+  padding: 3px 9px; border-radius: 100px; color: var(--ink-2);
+  border: 1px solid transparent; transition: all .12s var(--ease);
+}
+.cv-bar button:hover { background: var(--paper-3); color: var(--ink); }
+.cv-bar button[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.cv-bar__n { opacity: .6; margin-left: 4px; }
+
+/* ── Legend / read-out ──────────────────────────────────────────────────── */
+.cv-note {
+  position: absolute; left: 50%; bottom: var(--s4); transform: translateX(-50%); z-index: 5;
+  font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-2);
+  background: var(--paper); border: 1px solid var(--rule-strong);
+  padding: 5px var(--s3); border-radius: 100px; box-shadow: var(--shadow);
+  white-space: nowrap; opacity: 0; transition: opacity .18s var(--ease); pointer-events: none;
+}
+.cv-note.is-on { opacity: 1; }
+.cv-note b { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .cv-mini { display: none; }
+  .cv-bar { max-width: 94vw; }
+  .stratum { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+  .stratum__hd { flex-direction: row; align-items: baseline; gap: var(--s2); width: auto; }
+}

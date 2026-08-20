@@ -1,0 +1,123 @@
+/* AINL — long-form document styles, shared by the Spec and Data views */
+.doc-wrap {
+  display: grid; grid-template-columns: 214px minmax(0, 1fr);
+  gap: var(--s6); max-width: 1180px; margin: 0 auto; padding: var(--s6) var(--s5) var(--s8);
+  align-items: start;
+}
+.doc-wrap--single { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+
+.doc-toc {
+  position: sticky; top: calc(var(--header-h) + var(--s5));
+  max-height: calc(100vh - var(--header-h) - var(--s7)); overflow-y: auto;
+  border-left: 1px solid var(--rule); padding-left: var(--s3);
+  font-size: var(--fs-sm);
+}
+.doc-toc a {
+  display: block; padding: 3px 0; color: var(--ink-3); text-decoration: none;
+  border-left: 2px solid transparent; margin-left: -14px; padding-left: 12px;
+  transition: color .12s var(--ease), border-color .12s var(--ease);
+}
+.doc-toc a:hover { color: var(--ink); }
+.doc-toc a.is-current { color: var(--ink); border-left-color: var(--accent); }
+.doc-toc a.lvl2 { padding-left: 24px; font-size: var(--fs-xs); }
+
+/* ── Document typography ────────────────────────────────────────────────── */
+.doc { min-width: 0; font-size: 14px; line-height: 1.65; }
+.doc > h1 { font-size: var(--fs-3xl); line-height: 1.08; letter-spacing: -.032em; margin: 0 0 var(--s3); font-weight: 700; }
+.doc > .lede { font-size: var(--fs-lg); color: var(--ink-2); margin: 0 0 var(--s5); max-width: 66ch; }
+.doc h2 {
+  font-size: var(--fs-xl); letter-spacing: -.022em; font-weight: 640;
+  margin: var(--s7) 0 var(--s3); padding-top: var(--s4); border-top: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.doc h3 { font-size: var(--fs-lg); letter-spacing: -.014em; font-weight: 620; margin: var(--s5) 0 var(--s2); scroll-margin-top: calc(var(--header-h) + 16px); }
+.doc h4 { font-size: var(--fs-md); font-weight: 640; margin: var(--s4) 0 var(--s2); color: var(--ink); }
+.doc p { margin: 0 0 var(--s3); max-width: 74ch; color: var(--ink-2); }
+.doc strong { color: var(--ink); font-weight: 620; }
+.doc ul, .doc ol { margin: 0 0 var(--s3); padding-left: 20px; max-width: 74ch; color: var(--ink-2); }
+.doc li { margin-bottom: 5px; }
+.doc li::marker { color: var(--ink-3); }
+.doc a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-ring); }
+.doc a:hover { border-bottom-color: currentColor; }
+.doc code { font-family: var(--mono); font-size: .875em; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r1); padding: 1px 5px; color: var(--ink); }
+.doc pre {
+  font-family: var(--mono); font-size: var(--fs-sm); line-height: 1.6;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r3);
+  padding: var(--s4); overflow-x: auto; margin: 0 0 var(--s4); color: var(--ink-2);
+}
+.doc pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; }
+.doc pre .c { color: var(--ink-3); font-style: italic; }
+.doc pre .k { color: var(--ink-2); }
+.doc pre .s { color: var(--accent-deep); }
+
+.doc blockquote {
+  margin: 0 0 var(--s4); padding: var(--s3) var(--s4);
+  border-left: 2px solid var(--accent); background: var(--paper-2);
+  border-radius: 0 var(--r2) var(--r2) 0; color: var(--ink-2);
+}
+.doc blockquote p:last-child { margin-bottom: 0; }
+
+.doc table { width: 100%; border-collapse: collapse; margin: 0 0 var(--s4); font-size: var(--fs-sm); }
+.doc thead th {
+  text-align: left; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ink-3); font-weight: 500;
+  padding: 0 var(--s3) var(--s2); border-bottom: 1px solid var(--rule-strong);
+}
+.doc tbody td, .doc tbody th { padding: 7px var(--s3); border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; color: var(--ink-2); font-weight: 400; }
+.doc tbody tr:hover td, .doc tbody tr:hover th { background: var(--paper-2); }
+.scroll-x { overflow-x: auto; margin-bottom: var(--s4); }
+.scroll-x table { margin-bottom: 0; }
+
+.doc .anchor { color: var(--ink-3); text-decoration: none; border: 0; opacity: 0; margin-left: 6px; font-weight: 400; }
+.doc h2:hover .anchor, .doc h3:hover .anchor { opacity: 1; }
+
+/* ── Principle / rule cards ─────────────────────────────────────────────── */
+.cards { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: var(--s4); }
+.card { border: 1px solid var(--rule); border-radius: var(--r3); background: var(--paper); padding: var(--s3) var(--s4); }
+.card__k { font-family: var(--mono); font-size: var(--fs-xs); color: var(--accent); letter-spacing: .06em; }
+.card__t { font-weight: 620; color: var(--ink); margin: 2px 0 4px; }
+.card__d { font-size: var(--fs-sm); color: var(--ink-2); }
+
+/* ── Stat tiles ─────────────────────────────────────────────────────────── */
+.stats { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: var(--s5); }
+.stat { border: 1px solid var(--rule); border-radius: var(--r3); background: var(--paper); padding: var(--s3) var(--s4); }
+.stat__v { font-size: var(--fs-2xl); font-weight: 660; letter-spacing: -.03em; line-height: 1.05; color: var(--ink); }
+.stat__l { font-size: var(--fs-xs); color: var(--ink-3); font-family: var(--mono); letter-spacing: .04em; margin-top: 3px; }
+
+/* ── Distribution chart (semantic table + bar marks) ────────────────────── */
+.dist { width: 100%; border-collapse: separate; border-spacing: 0 2px; margin-bottom: var(--s5); font-size: var(--fs-sm); }
+.dist caption {
+  text-align: left; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-3); padding-bottom: var(--s3);
+}
+.dist th[scope="row"] {
+  font-weight: 450; color: var(--ink-2); text-align: left; white-space: nowrap;
+  padding-right: var(--s3); width: 1%; font-size: var(--fs-sm);
+}
+.dist tbody tr:hover th[scope="row"] { color: var(--ink); }
+.dist__cell { width: 100%; padding-right: var(--s3); }
+.dist__track { display: block; background: var(--paper-2); border-radius: 4px; height: 18px; }
+.dist__bar {
+  display: block; height: 18px; border-radius: 0 4px 4px 0; min-width: 3px;
+  background: var(--accent);
+  transition: width .5s var(--ease);
+}
+.dist__v { font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-3); text-align: right; white-space: nowrap; width: 1%; }
+.dist tbody tr:hover .dist__v { color: var(--ink); }
+.dist__sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; vertical-align: baseline; }
+.dist__id { font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-3); margin-right: 6px; }
+
+.dl-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: var(--r2); font-size: var(--fs-sm); font-weight: 550;
+  background: var(--paper-3); border: 1px solid var(--rule-strong); color: var(--ink);
+  transition: all .12s var(--ease);
+}
+.dl-btn:hover { background: var(--paper-2); border-color: hsl(42 60% 45%); }
+.dl-btn svg { width: 14px; height: 14px; }
+
+@media (max-width: 900px) {
+  .doc-wrap { grid-template-columns: minmax(0, 1fr); padding: var(--s4) var(--s3) var(--s8); gap: var(--s4); }
+  .doc-toc { display: none; }
+  .doc > h1 { font-size: var(--fs-2xl); }
+}

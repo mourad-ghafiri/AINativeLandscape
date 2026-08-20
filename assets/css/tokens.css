@@ -1,0 +1,82 @@
+/* AINL — Ink Canvas design tokens.
+ *
+ * Governing rule: with 738 real brand logos on the canvas, THE LOGOS ARE THE
+ * COLOUR. Chrome is monochrome ink on paper; the accent is spent only on state
+ * the user caused — hover, selection, filter matches, the protocol overlay.
+ * Nothing here is decorative.
+ *
+ * Contrast verified against its own ground in both themes; see the plan.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* ── Paper & ink (light is the default: this is a printed map) ─────────── */
+  --paper:        #faf9f7;   /* warm white */
+  --paper-2:      #f4f2ee;   /* raised: rails, boxes */
+  --paper-3:      #eceae4;   /* pressed / hover */
+  --chip:         #ffffff;   /* logo chip — ALWAYS light, in both themes, so
+                                every brand mark reads as its designer intended */
+  --ink:          #16191d;   /* 16.8:1 */
+  --ink-2:        #54595f;   /*  6.7:1 */
+  --ink-3:        #868b91;   /*  3.3:1 — non-text only */
+  --rule:         #dfdcd6;
+  --rule-strong:  #c9c5bc;
+
+  /* ── The one accent ────────────────────────────────────────────────────── */
+  --accent:       #c8401c;   /* vermilion · 4.8:1 on paper */
+  --accent-deep:  #a8330f;
+  --accent-wash:  #c8401c14;
+  --accent-ring:  #c8401c66;
+
+  --shadow:    0 1px 2px #16191d0f, 0 8px 20px -14px #16191d33;
+  --shadow-lg: 0 24px 60px -20px #16191d40;
+
+  /* ── Type ──────────────────────────────────────────────────────────────── */
+  --font: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --fs-2xs: 9.5px;
+  --fs-xs:  10.5px;
+  --fs-sm:  12px;
+  --fs-md:  13.5px;
+  --fs-lg:  16px;
+  --fs-xl:  21px;
+  --fs-2xl: 30px;
+  --fs-3xl: 46px;
+
+  /* ── Space & radius ────────────────────────────────────────────────────── */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --r1: 3px;  --r2: 6px;  --r3: 10px; --r4: 14px;
+
+  /* ── Canvas geometry (constant across zoom levels — see semantic zoom) ─── */
+  --tile:       44px;   /* logo chip */
+  --tile-label: 13px;   /* label strip: reserved ALWAYS, revealed only when near */
+  --tile-gap:   5px;
+  --canvas-w:   5200px;
+
+  --rail-w: 228px;
+  --header-h: 54px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:        #101215;
+  --paper-2:      #171a1f;
+  --paper-3:      #1e2229;
+  --chip:         #f2f0ec;   /* still light — a black brand mark must stay visible */
+  --ink:          #e9e7e2;   /* 15.2:1 */
+  --ink-2:        #a2a6ab;   /*  7.7:1 */
+  --ink-3:        #71767c;   /*  4.1:1 */
+  --rule:         #282b30;
+  --rule-strong:  #3a3f46;
+
+  --accent:       #ff6a3d;   /* 6.6:1 on this ground */
+  --accent-deep:  #ff8a63;
+  --accent-wash:  #ff6a3d1f;
+  --accent-ring:  #ff6a3d70;
+
+  --shadow:    0 1px 2px #00000066, 0 8px 20px -14px #000000aa;
+  --shadow-lg: 0 24px 60px -20px #000000cc;
+}

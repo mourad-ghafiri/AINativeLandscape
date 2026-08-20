@@ -1,0 +1,131 @@
+/* AINL — reset, chrome, shared atoms. Ink on paper; the accent is state-only. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  font-size: var(--fs-md); line-height: 1.5;
+  color: var(--ink); background: var(--paper);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; padding: 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r1); }
+:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--s3); top: -60px; z-index: 100;
+  background: var(--paper); border: 1px solid var(--rule-strong);
+  padding: var(--s2) var(--s4); border-radius: var(--r2);
+  transition: top .16s var(--ease);
+}
+.skip-link:focus { top: var(--s3); }
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.hdr {
+  position: sticky; top: 0; z-index: 40;
+  height: var(--header-h);
+  display: flex; align-items: center; gap: var(--s4);
+  padding: 0 var(--s4);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.brand { display: flex; align-items: center; gap: var(--s3); flex-shrink: 0; text-decoration: none; }
+.brand__mark {
+  width: 26px; height: 26px; flex-shrink: 0;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: -.03em;
+  color: var(--paper); background: var(--ink);
+  border-radius: var(--r1);
+}
+.brand__txt { display: flex; flex-direction: column; line-height: 1.12; }
+.brand__name { font-weight: 660; font-size: var(--fs-md); letter-spacing: -.018em; }
+.brand__sub { font-size: var(--fs-2xs); color: var(--ink-3); font-family: var(--mono); letter-spacing: .05em; }
+
+.tabs { display: flex; gap: 0; border: 1px solid var(--rule-strong); border-radius: var(--r2); overflow: hidden; }
+.tab {
+  padding: 5px 14px; font-size: var(--fs-sm); font-weight: 550;
+  color: var(--ink-3); white-space: nowrap;
+  border-right: 1px solid var(--rule-strong);
+  transition: color .12s var(--ease), background .12s var(--ease);
+}
+.tab:last-child { border-right: 0; }
+.tab:hover { color: var(--ink); background: var(--paper-2); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+
+.search { position: relative; flex: 1 1 auto; max-width: 380px; margin-left: auto; }
+.search input {
+  width: 100%; padding: 6px 30px 6px 30px;
+  background: var(--paper-2); border: 1px solid var(--rule-strong);
+  border-radius: var(--r2); font-size: var(--fs-sm); color: var(--ink);
+  transition: border-color .12s var(--ease), background .12s var(--ease);
+}
+.search input::placeholder { color: var(--ink-3); }
+.search input:focus { border-color: var(--ink-2); background: var(--paper); }
+.search__icon, .search__kbd {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  color: var(--ink-3); pointer-events: none; display: flex;
+}
+.search__icon { left: 9px; }
+.search__kbd {
+  right: 7px; font-family: var(--mono); font-size: var(--fs-2xs);
+  border: 1px solid var(--rule-strong); border-radius: var(--r1); padding: 0 4px; line-height: 1.5;
+}
+.search input:not(:placeholder-shown) ~ .search__kbd { display: none; }
+
+.icon-btn {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: var(--r2); color: var(--ink-3);
+  border: 1px solid transparent; transition: all .12s var(--ease);
+}
+.icon-btn:hover { color: var(--ink); background: var(--paper-2); border-color: var(--rule-strong); }
+.icon-btn svg { width: 15px; height: 15px; }
+:root:not([data-theme="dark"]) .icon-btn__sun { display: none; }
+:root[data-theme="dark"] .icon-btn__moon { display: none; }
+
+/* ── Panels ─────────────────────────────────────────────────────────────── */
+.panel { display: none; }
+.panel.is-active { display: block; }
+
+/* ── Shared atoms ───────────────────────────────────────────────────────── */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); font-size: var(--fs-xs);
+  padding: 3px 8px; border-radius: 100px;
+  background: var(--paper-2); border: 1px solid var(--rule); color: var(--ink-2);
+  white-space: nowrap;
+}
+.mono { font-family: var(--mono); }
+.muted { color: var(--ink-3); }
+
+/* ── Tooltip ────────────────────────────────────────────────────────────── */
+.tip {
+  position: fixed; z-index: 70; pointer-events: none;
+  max-width: 300px; padding: var(--s2) var(--s3);
+  background: var(--ink); color: var(--paper);
+  border-radius: var(--r2); box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm);
+  opacity: 0; transform: translateY(3px);
+  transition: opacity .12s var(--ease), transform .12s var(--ease);
+}
+.tip.is-open { opacity: 1; transform: none; }
+.tip b { display: block; margin-bottom: 2px; font-weight: 620; }
+.tip em { font-style: normal; opacity: .62; font-family: var(--mono); font-size: var(--fs-xs); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 700px) {
+  .brand__txt { display: none; }
+  .search { max-width: none; }
+  .tab { padding: 5px 9px; }
+}
